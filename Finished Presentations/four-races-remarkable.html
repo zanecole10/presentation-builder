@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Four Races — Remarkable XCP</title>
+  <style>
+    /* ==========================================================================
+       Remarkable XCP Design System (inline for standalone file)
+       ========================================================================== */
+
+    :root {
+      --font-family:              'Arial', sans-serif;
+      --color-primary:            #004960;
+      --color-secondary:          #0096B4;
+      --color-accent-pink:        #FF4D7F;
+      --color-accent-orange:      #FF8500;
+      --color-accent-purple:      #854393;
+      --color-accent-green:       #A0CC00;
+      --color-text-primary:       #000000;
+      --color-text-secondary:     #666666;
+      --color-text-dark-navy:     #1A2744;
+      --color-white:              #FFFFFF;
+      --color-bg-light:           #F5F7FA;
+      --color-bg-soft:            #EEF1F5;
+      --color-fill-teal-light:    #E6F4F4;
+      --color-fill-blue-light:    #E8F4FC;
+      --color-fill-green-light:   #EAF5EC;
+      --color-fill-purple-light:  #EEEAFF;
+      --color-fill-pink-light:    #F9EEF5;
+      --color-fill-orange-light:  #FDF4E3;
+      --color-fill-grey-border:   #D1D9E0;
+
+      --text-hero:                54px;
+      --text-title-xl:            46px;
+      --text-title:               36px;
+      --text-headline:            32px;
+      --text-subtitle:            24px;
+      --text-subtitle-sm:         20px;
+      --text-heading:             18px;
+      --text-subheading:          16px;
+      --text-body-lg:             15px;
+      --text-body:                14px;
+      --text-card-header:         12px;
+      --text-body-sm:             11px;
+      --text-caption:             10.5px;
+      --text-detail:              10px;
+      --text-card-body:           9px;
+      --text-footer:              8px;
+
+      --slide-margin-left:        8.66%;
+      --slide-margin-top:         8.67%;
+      --slide-title-top:          16.37%;
+      --slide-margin-right:       8.7%;
+      --slide-footer-top:         90.14%;
+      --slide-confidential-top:   90.94%;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #1a1a1a;
+      font-family: var(--font-family);
+      overflow: hidden;
+    }
+
+    /* --- Slide Container (full viewport, one at a time) --- */
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-family);
+      font-size: var(--text-body);
+      line-height: 1.4;
+      color: var(--color-text-primary);
+      background: var(--color-white);
+      display: none;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slide > * {
+      position: absolute;
+      box-sizing: border-box;
+    }
+
+    /* --- Backgrounds --- */
+
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+        rgba(0, 73, 96, 0.92) 0%,
+        rgba(26, 39, 68, 0.96) 100%);
+      z-index: 1;
+    }
+
+    .slide-watermark {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+        rgba(214, 233, 239, 0.81) 0%,
+        rgba(255, 224, 237, 0.81) 50%,
+        rgba(255, 255, 255, 0.81) 100%);
+      opacity: 0.81;
+      z-index: 1;
+    }
+
+    /* --- Scaffold --- */
+
+    .breadcrumb {
+      left: var(--slide-margin-left);
+      top: var(--slide-margin-top);
+      width: 80.22%;
+      height: 4.27%;
+      display: flex;
+      align-items: center;
+      font-size: var(--text-caption);
+      font-weight: 700;
+      color: var(--color-accent-pink);
+      z-index: 5;
+    }
+
+    .breadcrumb--dark {
+      color: var(--color-white);
+      background: none;
+    }
+
+    .slide-title {
+      left: var(--slide-margin-left);
+      top: var(--slide-title-top);
+      width: 78.84%;
+      font-size: var(--text-title);
+      font-weight: 400;
+      line-height: 1.2;
+      z-index: 4;
+    }
+
+    .slide-number {
+      right: var(--slide-margin-right);
+      top: var(--slide-footer-top);
+      width: 22.5%;
+      height: 5.32%;
+      font-size: var(--text-detail);
+      text-align: right;
+      z-index: 5;
+    }
+
+    .footer-confidential {
+      left: 82.86%;
+      top: var(--slide-confidential-top);
+      width: 11.6%;
+      height: 3.73%;
+      font-size: var(--text-footer);
+      text-align: right;
+      color: var(--color-text-secondary);
+      z-index: 5;
+    }
+
+    .separator {
+      left: var(--slide-margin-left);
+      height: 1px;
+      background: var(--color-text-primary);
+      z-index: 4;
+    }
+
+    .separator--short { width: 61.44%; }
+
+    /* --- Slide 1: Card Grid (2x2 pillar cards) --- */
+
+    .pillar-grid {
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      z-index: 3;
+    }
+
+    .pillar-card {
+      position: absolute;
+      width: 37.5%;
+      height: 26%;
+      background: var(--color-white);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      z-index: 3;
+    }
+
+    .pillar-card--col-1 { left: 8.66%; }
+    .pillar-card--col-2 { left: 52.34%; }
+    .pillar-card--row-1 { top: 28%; }
+    .pillar-card--row-2 { top: 58%; }
+
+    .pillar-card .pillar-header {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 18%;
+      display: flex;
+      align-items: center;
+      gap: 3%;
+      padding-left: 4%;
+    }
+
+    .pillar-number {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-card-header);
+      font-weight: 700;
+      text-align: center;
+      color: var(--color-white);
+      flex-shrink: 0;
+    }
+
+    .pillar-header-text {
+      font-size: var(--text-card-header);
+      font-weight: 700;
+      color: var(--color-white);
+    }
+
+    .pillar-body {
+      position: absolute;
+      top: 24%;
+      left: 4%;
+      right: 4%;
+      bottom: 5%;
+      font-size: var(--text-body-sm);
+      line-height: 1.5;
+      color: var(--color-text-primary);
+      overflow: hidden;
+    }
+
+    /* Accent colours for each race */
+    .header-recruitment { background: var(--color-primary); }
+    .header-experience  { background: var(--color-secondary); }
+    .header-technology  { background: var(--color-accent-purple); }
+    .header-skills      { background: var(--color-accent-orange); }
+
+    .number-recruitment { background: var(--color-primary); }
+    .number-experience  { background: var(--color-secondary); }
+    .number-technology  { background: var(--color-accent-purple); }
+    .number-skills      { background: var(--color-accent-orange); }
+
+    .slide-intro {
+      left: var(--slide-margin-left);
+      top: 21.5%;
+      width: 82%;
+      font-size: var(--text-body-sm);
+      color: var(--color-text-secondary);
+      line-height: 1.4;
+      z-index: 4;
+    }
+
+    .slide-closing {
+      left: var(--slide-margin-left);
+      bottom: 7%;
+      width: 82%;
+      font-size: var(--text-caption);
+      color: var(--color-text-secondary);
+      line-height: 1.4;
+      font-style: italic;
+      z-index: 4;
+    }
+
+    /* --- Slide 2: Dark overlay with stats --- */
+
+    .stat-block {
+      position: absolute;
+      z-index: 4;
+      left: 8.66%;
+      width: 84%;
+    }
+
+    .stat-number {
+      font-size: 54px;
+      font-weight: 700;
+      color: var(--color-white);
+      line-height: 1;
+    }
+
+    .stat-number .accent {
+      color: var(--color-accent-pink);
+    }
+
+    .stat-label {
+      font-size: var(--text-body);
+      font-weight: 400;
+      color: var(--color-white);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .stat-source {
+      font-size: var(--text-caption);
+      color: rgba(255,255,255,0.5);
+      margin-top: 2px;
+    }
+
+    .stat-divider {
+      position: absolute;
+      left: 8.66%;
+      width: 30%;
+      height: 1px;
+      background: var(--color-accent-pink);
+      z-index: 4;
+    }
+
+    .slide-context {
+      position: absolute;
+      z-index: 4;
+      left: 8.66%;
+      width: 82%;
+      font-size: var(--text-body-sm);
+      color: rgba(255,255,255,0.85);
+      line-height: 1.55;
+    }
+
+    .slide-context strong {
+      color: var(--color-white);
+      font-weight: 700;
+    }
+
+    .slide-context .highlight-stat {
+      color: var(--color-accent-pink);
+      font-weight: 700;
+    }
+
+    /* --- Nav --- */
+
+    .slide-indicator {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      font-family: var(--font-family);
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="deck">
+
+    <!-- ============================================================
+         Slide 1: The Four Races — Card Grid on white
+         ============================================================ -->
+    <div class="slide active">
+
+      <!-- Subtle watermark background -->
+      <div class="slide-watermark"></div>
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">The Four Races</div>
+
+      <!-- Title -->
+      <div class="slide-title">The Four Races</div>
+
+      <!-- Intro line -->
+      <div class="slide-intro">Every research-intensive university in the UK is running four races simultaneously. They did not choose to enter them.</div>
+
+      <!-- Pillar grid: 2x2 -->
+      <div class="pillar-grid">
+
+        <!-- Card 1: Recruitment -->
+        <div class="pillar-card pillar-card--col-1 pillar-card--row-1">
+          <div class="pillar-header header-recruitment">
+            <div class="pillar-number number-recruitment">1</div>
+            <span class="pillar-header-text">The Recruitment Race</span>
+          </div>
+          <div class="pillar-body">
+            Competing for students in a market where digital experience determines choice.
+          </div>
+        </div>
+
+        <!-- Card 2: Experience -->
+        <div class="pillar-card pillar-card--col-2 pillar-card--row-1">
+          <div class="pillar-header header-experience">
+            <div class="pillar-number number-experience">2</div>
+            <span class="pillar-header-text">The Experience Race</span>
+          </div>
+          <div class="pillar-body">
+            Meeting expectations shaped by every other digital interaction in a student's life.
+          </div>
+        </div>
+
+        <!-- Card 3: Technology -->
+        <div class="pillar-card pillar-card--col-1 pillar-card--row-2">
+          <div class="pillar-header header-technology">
+            <div class="pillar-number number-technology">3</div>
+            <span class="pillar-header-text">The Technology Race</span>
+          </div>
+          <div class="pillar-body">
+            Replacing legacy platforms before they become liabilities.
+          </div>
+        </div>
+
+        <!-- Card 4: Skills -->
+        <div class="pillar-card pillar-card--col-2 pillar-card--row-2">
+          <div class="pillar-header header-skills">
+            <div class="pillar-number number-skills">4</div>
+            <span class="pillar-header-text">The Skills Race</span>
+          </div>
+          <div class="pillar-body">
+            Building the digital capability to operate at the pace the sector now demands.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Closing statement -->
+      <div class="slide-closing">These four races are interconnected. A new platform without the skills to use it is expensive furniture. Better recruitment without a better experience is a promise you cannot keep.</div>
+
+      <!-- Footer -->
+      <div class="slide-number">1</div>
+      <div class="footer-confidential">Confidential</div>
+    </div>
+
+    <!-- ============================================================
+         Slide 2: The Recruitment Race — The Numbers (dark overlay)
+         ============================================================ -->
+    <div class="slide">
+
+      <!-- Dark gradient overlay -->
+      <div class="slide-overlay"></div>
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb breadcrumb--dark">The Recruitment Race</div>
+
+      <!-- Headline -->
+      <div style="position:absolute; left:8.66%; top:15.5%; width:87.72%; font-size:32px; font-weight:700; line-height:1.2; color:#FFFFFF; z-index:4;">
+        The Numbers
+      </div>
+
+      <!-- Stat 1 -->
+      <div class="stat-block" style="top: 26%;">
+        <div class="stat-number"><span class="accent">95%</span></div>
+        <div class="stat-label">of UK undergraduates now use AI tools as part of their academic work</div>
+        <div class="stat-source">HEPI, 2026 — up from 66% in 2024</div>
+      </div>
+
+      <!-- Divider -->
+      <div class="stat-divider" style="top: 46%;"></div>
+
+      <!-- Stat 2 -->
+      <div class="stat-block" style="top: 49%;">
+        <div class="stat-number"><span class="accent">96%</span></div>
+        <div class="stat-label">of prospective students said AI guidance met or exceeded traditional sources</div>
+        <div class="stat-source">ICEF Monitor, January 2026</div>
+      </div>
+
+      <!-- Divider -->
+      <div class="stat-divider" style="top: 68%;"></div>
+
+      <!-- Context paragraph -->
+      <div class="slide-context" style="top: 72%;">
+        Students are already using AI to compare, shortlist and choose universities. If your digital presence cannot keep up with how they search, <strong>you are invisible before they ever reach your website.</strong>
+        <br><br>
+        International students represent both the biggest opportunity and the sharpest test. <span class="highlight-stat">80%</span> say institutional AI support is not meeting their expectations. Personalised communications, intelligent course recommendations, support in their timezone and language — these are the gaps leading institutions are now working to close.
+      </div>
+
+      <!-- Footer -->
+      <div class="slide-number" style="color: rgba(255,255,255,0.5);">2</div>
+      <div class="footer-confidential" style="color: rgba(255,255,255,0.4);">Confidential</div>
+    </div>
+
+  </div>
+
+  <div class="slide-indicator">
+    <span id="current-slide">1</span> / <span id="total-slides">2</span>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    document.getElementById('total-slides').textContent = totalSlides;
+
+    function showSlide(n) {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (n + totalSlides) % totalSlides;
+      slides[currentSlide].classList.add('active');
+      document.getElementById('current-slide').textContent = currentSlide + 1;
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        showSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showSlide(currentSlide - 1);
+      }
+    });
+
+    let touchStartX = 0;
+    document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+    document.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (diff > 50) showSlide(currentSlide + 1);
+      else if (diff < -50) showSlide(currentSlide - 1);
+    });
+  </script>
+</body>
+</html>

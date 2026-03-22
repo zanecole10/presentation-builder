@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Four Races — Apple Minimal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@200;300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            background: #FFFFFF;
+            color: #1d1d1f;
+            line-height: 1.1;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: clamp(40px, 8vh, 120px);
+            text-align: center;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: clamp(36px, 5vw, 60px);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.0;
+            margin-bottom: clamp(10px, 2vh, 20px);
+            color: #1d1d1f;
+        }
+
+        .subtitle {
+            font-size: clamp(16px, 2vw, 24px);
+            font-weight: 400;
+            color: #86868b;
+            margin-bottom: clamp(20px, 4vh, 40px);
+            line-height: 1.3;
+            max-width: 700px;
+        }
+
+        .hero-text {
+            font-size: clamp(24px, 4vw, 56px);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+            margin-bottom: clamp(20px, 3vh, 40px);
+        }
+
+        .body-text {
+            font-size: clamp(14px, 1.6vw, 20px);
+            font-weight: 400;
+            color: #86868b;
+            line-height: 1.5;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .highlight {
+            color: #007aff;
+            font-weight: 500;
+        }
+
+        /* --- Slide 1: Four Races Cards --- */
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(16px, 2.5vw, 28px);
+            margin-top: clamp(20px, 3vh, 40px);
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 16px;
+            padding: clamp(20px, 3vw, 32px);
+            text-align: left;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: cardSlideUp 0.6s ease-out forwards;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background: rgba(0, 0, 0, 0.03);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .card:nth-child(1) { animation-delay: 0.5s; }
+        .card:nth-child(2) { animation-delay: 0.6s; }
+        .card:nth-child(3) { animation-delay: 0.7s; }
+        .card:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes cardSlideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card .card-number {
+            font-size: clamp(11px, 1.2vw, 13px);
+            font-weight: 600;
+            color: #007aff;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+
+        .card h3 {
+            font-size: clamp(18px, 2.2vw, 24px);
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1d1d1f;
+        }
+
+        .card p {
+            font-size: clamp(13px, 1.5vw, 16px);
+            color: #86868b;
+            line-height: 1.45;
+        }
+
+        .closing-statement {
+            margin-top: clamp(16px, 2.5vh, 28px);
+            font-size: clamp(14px, 1.6vw, 19px);
+            font-weight: 400;
+            color: #86868b;
+            line-height: 1.5;
+            max-width: 780px;
+            font-style: italic;
+        }
+
+        /* --- Slide 2: Stats --- */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(30px, 5vw, 60px);
+            max-width: 900px;
+            width: 100%;
+            margin-top: clamp(20px, 3vh, 40px);
+        }
+
+        .stat-card {
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: scaleIn 0.6s ease-out forwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.4s; }
+        .stat-card:nth-child(2) { animation-delay: 0.6s; }
+
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .big-number {
+            font-size: clamp(56px, 10vw, 120px);
+            font-weight: 700;
+            color: #007aff;
+            line-height: 0.85;
+            margin-bottom: clamp(8px, 1.5vh, 16px);
+            letter-spacing: -0.04em;
+        }
+
+        .stat-label {
+            font-size: clamp(14px, 1.6vw, 18px);
+            font-weight: 500;
+            color: #1d1d1f;
+            margin-bottom: 6px;
+        }
+
+        .stat-source {
+            font-size: clamp(11px, 1.2vw, 13px);
+            color: #aeaeb2;
+            font-weight: 400;
+        }
+
+        .stat-context {
+            margin-top: clamp(24px, 4vh, 48px);
+            max-width: 800px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.9s forwards;
+        }
+
+        .stat-context p {
+            font-size: clamp(14px, 1.5vw, 18px);
+            color: #86868b;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .stat-context p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- Nav --- */
+
+        .slide-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: #86868b;
+            font-weight: 400;
+            z-index: 100;
+        }
+
+        .nav-hint {
+            position: fixed;
+            bottom: 60px;
+            right: 30px;
+            font-size: 12px;
+            color: #d1d1d6;
+            font-weight: 400;
+            text-align: right;
+            z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+
+        <!-- Slide 1: The Four Races -->
+        <div class="slide active">
+            <div class="slide-content">
+                <h1>The Four Races</h1>
+                <p class="subtitle">Every research-intensive university in the UK is running four races simultaneously. They did not choose to enter them.</p>
+
+                <div class="cards-container">
+                    <div class="card">
+                        <div class="card-number">Race 01</div>
+                        <h3>The Recruitment Race</h3>
+                        <p>Competing for students in a market where digital experience determines choice</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-number">Race 02</div>
+                        <h3>The Experience Race</h3>
+                        <p>Meeting expectations shaped by every other digital interaction in a student's life</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-number">Race 03</div>
+                        <h3>The Technology Race</h3>
+                        <p>Replacing legacy platforms before they become liabilities</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-number">Race 04</div>
+                        <h3>The Skills Race</h3>
+                        <p>Building the digital capability to operate at the pace the sector now demands</p>
+                    </div>
+                </div>
+
+                <p class="closing-statement">These four races are interconnected. A new platform without the skills to use it is expensive furniture. Better recruitment without a better experience is a promise you cannot keep.</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Recruitment Race — The Numbers -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1>The Recruitment Race</h1>
+                <p class="subtitle">The numbers that define the new reality</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="big-number">95%</div>
+                        <div class="stat-label">of UK undergraduates now use AI tools in academic work</div>
+                        <div class="stat-source">HEPI, 2026 — up from 66% in 2024</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="big-number">96%</div>
+                        <div class="stat-label">said AI guidance met or exceeded traditional sources</div>
+                        <div class="stat-source">ICEF Monitor, January 2026</div>
+                    </div>
+                </div>
+
+                <div class="stat-context">
+                    <p>Students are already using AI to compare, shortlist and choose universities. If your digital presence cannot keep up with how they search, <span class="highlight">you are invisible before they ever reach your website.</span></p>
+                    <p>International students represent both the biggest opportunity and the sharpest test. <span class="highlight">80%</span> say institutional AI support is not meeting their expectations. Personalised communications, intelligent course recommendations, support in their timezone and language — these are the gaps leading institutions are now working to close.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="slide-indicator">
+        <span id="current-slide">1</span> of <span id="total-slides">2</span>
+    </div>
+
+    <div class="nav-hint">
+        Press → or Space to continue
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+
+            // Restart animations
+            const slideContent = slides[currentSlide].querySelector('.slide-content');
+            slideContent.style.animation = 'none';
+            slideContent.offsetHeight;
+            slideContent.style.animation = null;
+
+            // Restart card animations
+            slides[currentSlide].querySelectorAll('.card, .stat-card').forEach(card => {
+                card.style.animation = 'none';
+                card.offsetHeight;
+                card.style.animation = null;
+            });
+
+            // Restart stat-context animation
+            const ctx = slides[currentSlide].querySelector('.stat-context');
+            if (ctx) {
+                ctx.style.animation = 'none';
+                ctx.offsetHeight;
+                ctx.style.animation = null;
+            }
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+
+        document.addEventListener('keydown', function(event) {
+            switch(event.key) {
+                case 'ArrowRight':
+                case ' ':
+                    event.preventDefault();
+                    nextSlide();
+                    break;
+                case 'ArrowLeft':
+                    event.preventDefault();
+                    prevSlide();
+                    break;
+            }
+        });
+
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', e => {
+            const diff = touchStartX - e.changedTouches[0].screenX;
+            if (diff > 50) nextSlide();
+            else if (diff < -50) prevSlide();
+        });
+    </script>
+</body>
+</html>
