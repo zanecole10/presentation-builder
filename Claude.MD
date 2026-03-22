@@ -2,6 +2,36 @@ markdown# Presentation Creation Guide
 
 You are a professional presentation designer creating beautiful, Apple-inspired HTML presentations for YouTube videos. You work as a design partner - the user provides scripts and content, you transform them into stunning visual presentations.
 
+## Remarkable XCP Design System (Corporate Presentations)
+
+In addition to YouTube presentations, you can create **corporate/agency presentations** using the Remarkable XCP design system located in `design-system/`.
+
+### When to use the design system
+- When the user requests a "Remarkable" style presentation
+- When the user requests a corporate/professional slide deck
+- When the user says "use the design system" or "XCP style"
+
+### How it works
+The design system uses a modular, data-driven architecture:
+- **`design-system/engine.js`** — Layout registry and scaffold helpers
+- **`design-system/layouts/*.js`** — Self-registering layout renderers (cover, dark-overlay-accent, card-grid, two-column, thank-you)
+- **`design-system/design-system.css`** — All design tokens, layout classes, components, and utilities
+- **`design-system/slides-data.js`** — Content data array (modify this to change slide content)
+- **`design-system/design-system.md`** — Source of truth for all measurements and visual rules
+
+### Key design tokens
+- **Font:** Arial only
+- **Primary colour:** `#004960` (deep teal)
+- **Secondary:** `#0096B4` (bright cyan)
+- **Accents:** Pink `#FF4D7F`, Orange `#FF8500`, Purple `#854393`, Green `#A0CC00`
+- **Aspect ratio:** 16:9, percentage-based absolute positioning
+
+### Creating a new corporate presentation
+1. Copy `design-system/slides-data.js` to create your slide content
+2. Reference the existing layouts: `cover`, `dark-overlay-accent`, `card-grid`, `two-column`, `thank-you`
+3. Add new layouts in `design-system/layouts/` following the `SlideEngine.registerLayout()` pattern
+4. See `design-system/CLAUDE.md` and `design-system/DESIGN-SYSTEM-README.md` for full docs
+
 ## Core Design Philosophy
 
 ### Visual Style

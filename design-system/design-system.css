@@ -1,0 +1,868 @@
+/* ==========================================================================
+   Remarkable XCP — Slide Design System
+   Extracted from: just-transformation-programme.pptx (2026-03-22)
+   Template: Remarkable XCP (48 slides, 8 layout types)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Design Tokens
+   ========================================================================== */
+
+:root {
+
+  /* --- Font --- */
+  --font-family:              'Arial', sans-serif;
+
+  /* --- Brand Colours --- */
+  --color-primary:            #004960;
+  --color-secondary:          #0096B4;
+
+  /* --- Accent Colours --- */
+  --color-accent-pink:        #FF4D7F;
+  --color-accent-orange:      #FF8500;
+  --color-accent-purple:      #854393;
+  --color-accent-green:       #A0CC00;
+
+  /* --- Text Colours --- */
+  --color-text-primary:       #000000;
+  --color-text-secondary:     #666666;
+  --color-text-dark-navy:     #1A2744;
+  --color-white:              #FFFFFF;
+
+  /* --- Background Colours --- */
+  --color-bg-light:           #F5F7FA;
+  --color-bg-soft:            #EEF1F5;
+  --color-bg-warm-light:      #FDF0EB;
+
+  /* --- Status Colours --- */
+  --color-status-red:         #CC3333;
+  --color-status-red-text:    #883333;
+  --color-status-green:       #2E7D45;
+  --color-status-green-dark:  #1A5C30;
+
+  /* --- Functional Accents --- */
+  --color-blue-link:          #0070C0;
+  --color-purple-tech:        #5C4FBD;
+  --color-red-deep:           #C00000;
+
+  /* --- Pastel Fills --- */
+  --color-fill-teal-light:    #E6F4F4;
+  --color-fill-blue-light:    #E8F4FC;
+  --color-fill-green-light:   #EAF5EC;
+  --color-fill-purple-light:  #EEEAFF;
+  --color-fill-pink-light:    #F9EEF5;
+  --color-fill-orange-light:  #FDF4E3;
+  --color-fill-red-light:     #FFF0F0;
+  --color-fill-indigo-light:  #EEF0FC;
+  --color-fill-grey-border:   #D1D9E0;
+  --color-fill-grey-bg:       #E7E9EA;
+  --color-fill-red-soft:      #EEB8B8;
+  --color-fill-green-soft:    #A8D4B4;
+
+  /* --- Type Scale --- */
+  --text-hero:                54px;
+  --text-title-xl:            46px;
+  --text-title-lg:            44px;
+  --text-title:               36px;
+  --text-headline:            32px;
+  --text-subtitle-lg:         26px;
+  --text-subtitle:            24px;
+  --text-subtitle-sm:         20px;
+  --text-heading:             18px;
+  --text-subheading:          16px;
+  --text-body-lg:             15px;
+  --text-body:                14px;
+  --text-card-header:         12px;
+  --text-body-sm:             11px;
+  --text-caption:             10.5px;
+  --text-detail:              10px;
+  --text-card-body:           9px;
+  --text-pillar-body:         8.5px;
+  --text-footer:              8px;
+  --text-micro:               7px;
+  --text-nano:                5.5px;
+
+  /* --- Slide Margins --- */
+  --slide-margin-left:        8.66%;
+  --slide-margin-top:         8.67%;
+  --slide-title-top:          16.37%;
+  --slide-margin-right:       8.7%;
+  --slide-footer-top:         90.14%;
+  --slide-confidential-top:   90.94%;
+}
+
+
+/* ==========================================================================
+   2. Base / Reset
+   ========================================================================== */
+
+.slide {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  font-family: var(--font-family);
+  font-size: var(--text-body);
+  line-height: 1.4;
+  color: var(--color-text-primary);
+  background: var(--color-white);
+}
+
+.slide > * {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.slide ul {
+  margin: 0;
+  padding-left: 1.5%;
+  list-style-type: disc;
+}
+
+.slide ul li {
+  margin-bottom: 0.3em;
+}
+
+
+/* ==========================================================================
+   3. Backgrounds
+   ========================================================================== */
+
+/* Full-bleed background image */
+.slide-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Dark gradient overlay (Image Overlay layouts) */
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    rgba(0, 73, 96, 0.9) 0%,
+    rgba(26, 39, 68, 0.95) 100%);
+  z-index: 1;
+}
+
+/* Subtle gradient watermark (White with BG layouts, 81% opacity) */
+.slide-watermark {
+  position: absolute;
+  inset: 0;
+  background:
+    url('assets/bg-gradient-white.png') center / cover no-repeat,
+    linear-gradient(135deg,
+      rgba(214, 233, 239, 0.81) 0%,
+      rgba(255, 224, 237, 0.81) 50%,
+      rgba(255, 255, 255, 0.81) 100%);
+  opacity: 0.81;
+  z-index: 1;
+}
+
+/* Teal-pink gradient (Pick a BG Colour layouts) */
+.slide-bg-teal-pink {
+  position: absolute;
+  inset: 0;
+  background:
+    url('assets/bg-gradient-teal-pink.png') center / cover no-repeat,
+    linear-gradient(135deg, #004960 0%, #FF4D7F 100%);
+  z-index: 0;
+}
+
+
+/* ==========================================================================
+   4. Scaffold — elements present on every content slide
+   ========================================================================== */
+
+/* --- Breadcrumb / Section Label --- */
+
+.breadcrumb {
+  left: var(--slide-margin-left);
+  top: var(--slide-margin-top);
+  width: 80.22%;
+  height: 4.27%;
+  display: flex;
+  align-items: center;
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: var(--color-accent-pink);
+  z-index: 5;
+}
+
+/* Deep-dive slides: pink text on matching pink fill */
+.breadcrumb--filled {
+  background: var(--color-accent-pink);
+  color: var(--color-accent-pink);
+  padding-left: 0.6%;
+}
+
+/* Overlay slides: white text, no background */
+.breadcrumb--dark {
+  color: var(--color-white);
+  background: none;
+}
+
+/* --- Slide Title --- */
+
+.slide-title {
+  left: var(--slide-margin-left);
+  top: var(--slide-title-top);
+  width: 78.84%;
+  font-size: var(--text-title);
+  font-weight: 400;
+  line-height: 1.2;
+  z-index: 4;
+}
+
+.slide-title--overlay {
+  font-size: var(--text-title-xl);
+  font-weight: 700;
+  width: 87.45%;
+  color: var(--color-white);
+}
+
+.slide-title--hero {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+/* --- Subtitle --- */
+
+.slide-subtitle {
+  left: var(--slide-margin-left);
+  font-size: var(--text-subtitle);
+  font-weight: 700;
+  z-index: 4;
+}
+
+.slide-subtitle--sm {
+  font-size: var(--text-subtitle-sm);
+}
+
+/* --- Headline (bold statement text) --- */
+
+.slide-headline {
+  left: var(--slide-margin-left);
+  width: 87.72%;
+  font-size: var(--text-headline);
+  font-weight: 700;
+  line-height: 1.2;
+  z-index: 4;
+}
+
+/* --- Body Text --- */
+
+.slide-body {
+  left: var(--slide-margin-left);
+  font-size: var(--text-body);
+  line-height: 1.4;
+  z-index: 4;
+}
+
+/* --- Slide Number --- */
+
+.slide-number {
+  right: var(--slide-margin-right);
+  top: var(--slide-footer-top);
+  width: 22.5%;
+  height: 5.32%;
+  font-size: var(--text-detail);
+  text-align: right;
+  z-index: 5;
+}
+
+/* --- Confidential Footer --- */
+
+.footer-confidential {
+  left: 82.86%;
+  top: var(--slide-confidential-top);
+  width: 11.6%;
+  height: 3.73%;
+  font-size: var(--text-footer);
+  text-align: right;
+  color: var(--color-text-secondary);
+  z-index: 5;
+}
+
+/* --- Horizontal Separator --- */
+
+.separator {
+  left: var(--slide-margin-left);
+  height: 1px;
+  background: var(--color-text-primary);
+  z-index: 4;
+}
+
+.separator--wide  { width: 79.36%; }
+.separator--mid   { width: 72.91%; }
+.separator--short { width: 61.44%; }
+
+.separator--light {
+  background: var(--color-accent-pink);
+}
+
+
+/* ==========================================================================
+   5. Layout: Card Grid (3-col x 2-row)
+   Used in 1_White Sub Title layout (19 slides)
+   ========================================================================== */
+
+.card-grid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+.card {
+  position: absolute;
+  width: 25.03%;
+  height: 31.27%;
+  background: var(--color-white);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Column positions */
+.card--col-1 { left: 8.66%;  }
+.card--col-2 { left: 35.94%; }
+.card--col-3 { left: 63.22%; }
+
+/* Row positions */
+.card--row-1 { top: 27.26%; }
+.card--row-2 { top: 60.67%; }
+
+/* Card header bar */
+.card-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12.8%;               /* 4% of slide = 12.8% of card (31.27% card) */
+  display: flex;
+  align-items: center;
+  padding-left: 3.9%;          /* 0.97% of slide relative to card width */
+  background: var(--color-primary);
+}
+
+.card-header-text {
+  font-size: var(--text-card-header);
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+/* Header colour variants — all use white text */
+.card-header--secondary { background: var(--color-secondary); }
+.card-header--grey      { background: var(--color-text-secondary); }
+.card-header--teal      { background: var(--color-primary); }
+
+/* Card body */
+.card-body {
+  position: absolute;
+  top: 15%;
+  left: 3.9%;
+  right: 3.9%;
+  bottom: 3%;
+  font-size: var(--text-card-body);
+  color: var(--color-text-primary);
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.card-body ul {
+  padding-left: 6%;
+}
+
+
+/* ==========================================================================
+   6. Layout: Two-Column (White 2 Col with BG)
+   Used in 17 slides
+   ========================================================================== */
+
+.two-col {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+.two-col__title {
+  left: var(--slide-margin-left);
+  top: 16.34%;
+  width: 82.69%;
+  height: 5.01%;
+  font-size: var(--text-title);
+  font-weight: 400;
+  line-height: 1.2;
+  z-index: 4;
+}
+
+.two-col__col {
+  position: absolute;
+  top: 29.0%;
+  width: 39.57%;
+  height: 56.79%;
+  font-size: var(--text-body-sm);
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.two-col__col--left  { left: 8.66%;  }
+.two-col__col--right { left: 51.77%; }
+
+
+/* ==========================================================================
+   7. Layout: Single Column (White 1 Col with BG)
+   Used in 3 slides — tables, pricing
+   ========================================================================== */
+
+.one-col {
+  position: absolute;
+  left: 8.58%;
+  top: 26.67%;
+  width: 82.77%;
+  height: 51.11%;
+  z-index: 3;
+  overflow: hidden;
+}
+
+
+/* ==========================================================================
+   8. Component: Accent Bar Items
+   Used on Image Overlay Blank slides (bullet-with-bar pattern)
+   ========================================================================== */
+
+.accent-item {
+  position: absolute;
+  left: 7.95%;
+  width: 84%;
+  z-index: 4;
+}
+
+.accent-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.45%;
+  height: 100%;
+  min-height: 9.6%;
+  background: var(--color-accent-pink);
+}
+
+.accent-heading {
+  margin-left: 1.58%;
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.accent-body {
+  margin-left: 1.58%;
+  margin-top: 0.4em;
+  font-size: var(--text-caption);
+  width: 59.89%;
+  line-height: 1.4;
+}
+
+
+/* ==========================================================================
+   9. Component: Pillar Grid (4x2 numbered cards)
+   ========================================================================== */
+
+.pillar-card {
+  position: absolute;
+  width: 18.42%;
+  background: var(--color-white);
+  z-index: 3;
+}
+
+/* Row 1: top ~27%, Row 2: top ~57% (approximate from slide 5) */
+.pillar-card--row-1 { top: 27.26%; height: 24.93%; }
+.pillar-card--row-2 { top: 57.0%;  height: 27.65%; }
+
+.pillar-card--col-1 { left: 8.63%;  }
+.pillar-card--col-2 { left: 29.47%; }
+.pillar-card--col-3 { left: 50.49%; }
+.pillar-card--col-4 { left: 71.37%; }
+
+.pillar-number {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-card-header);
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+/* Pillar accent variants */
+.pillar-number--process    { background: var(--color-accent-orange); color: #B5460F; }
+.pillar-number--technology { background: var(--color-fill-indigo-light); color: var(--color-purple-tech); }
+.pillar-number--partners   { background: var(--color-fill-red-light); color: var(--color-red-deep); }
+
+.pillar-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18%;
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  padding-left: 5%;
+  background: var(--color-primary);
+}
+
+.pillar-header-text {
+  font-size: var(--text-card-header);
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.pillar-body {
+  position: absolute;
+  top: 22%;
+  left: 5%;
+  right: 5%;
+  bottom: 5%;
+  font-size: var(--text-pillar-body);
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+
+/* ==========================================================================
+   10. Component: Maturity Model Rows
+   ========================================================================== */
+
+.maturity-row {
+  position: absolute;
+  left: 7.89%;
+  width: 77.51%;
+  height: 5.29%;
+  z-index: 3;
+}
+
+.maturity-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 21.26%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-size: var(--text-card-header);
+  font-weight: 700;
+}
+
+.maturity-asis {
+  position: absolute;
+  left: 21.05%;
+  top: 0;
+  width: 29.49%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-size: var(--text-card-body);
+  color: var(--color-status-red-text);
+  line-height: 1.3;
+}
+
+.maturity-arrow {
+  position: absolute;
+  left: 49.3%;
+  top: 0;
+  width: 2%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.maturity-tobe {
+  position: absolute;
+  left: 51.25%;
+  top: 0;
+  width: 29.49%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-size: var(--text-card-body);
+  color: var(--color-status-green);
+  line-height: 1.3;
+}
+
+.maturity-header--asis {
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: var(--color-status-red);
+  text-align: center;
+}
+
+.maturity-header--tobe {
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: var(--color-status-green);
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   11. Component: Timeline
+   ========================================================================== */
+
+.timeline {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  z-index: 4;
+}
+
+.milestone {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.milestone--1 { left: 8.92%;  }
+.milestone--2 { left: 30.12%; }
+.milestone--3 { left: 51.31%; }
+.milestone--4 { left: 72.5%;  }
+
+.milestone-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+}
+
+.milestone-dot--orange { background: var(--color-accent-orange); }
+.milestone-dot--purple { background: var(--color-accent-purple); }
+.milestone-dot--green  { background: var(--color-accent-green); }
+
+.milestone-date {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.milestone-label {
+  font-size: var(--text-caption);
+  font-weight: 700;
+}
+
+.milestone-sublabel {
+  font-size: var(--text-caption);
+  font-style: italic;
+}
+
+
+/* ==========================================================================
+   12. Component: Table
+   ========================================================================== */
+
+.slide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-family);
+  font-size: var(--text-card-body);
+}
+
+.slide-table th {
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.4em 0.6em;
+  border: 1px solid var(--color-fill-grey-border);
+}
+
+.slide-table td {
+  padding: 0.3em 0.6em;
+  border: 1px solid var(--color-fill-grey-border);
+  vertical-align: top;
+}
+
+.slide-table tr:nth-child(even) td {
+  background: var(--color-bg-light);
+}
+
+.slide-table tr:nth-child(odd) td {
+  background: var(--color-white);
+}
+
+
+/* ==========================================================================
+   13. Cover Slide — geometric shapes
+   ========================================================================== */
+
+.cover-triangle {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0% 100%, 70.7% 0%, 100% 0%, 100% 100%);
+  background: var(--color-text-primary);
+  z-index: 2;
+}
+
+.cover-border {
+  position: absolute;
+  inset: 2.64% 1.5% 0% 1.5%;
+  border: 2px solid var(--color-white);
+  z-index: 2;
+}
+
+.cover-parallelogram-white {
+  position: absolute;
+  left: 1.19%;
+  top: 69.82%;
+  width: 31.62%;
+  height: 18.51%;
+  clip-path: polygon(33.3% 0%, 100% 0%, 100% 100%, 0% 100%);
+  background: var(--color-white);
+  z-index: 2;
+}
+
+.cover-parallelogram-purple {
+  position: absolute;
+  left: 53.94%;
+  top: 69.99%;
+  width: 29.97%;
+  height: 18.51%;
+  clip-path: polygon(24.5% 0%, 100% 1.06%, 100% 100%, 0% 100%);
+  background: var(--color-accent-purple);
+  opacity: 0.73;
+  z-index: 2;
+}
+
+
+/* ==========================================================================
+   14. Thank-You Slide
+   ========================================================================== */
+
+.thankyou-title-box {
+  position: absolute;
+  left: 7.29%;
+  top: 16.4%;
+  width: 32.21%;
+  height: 15.18%;
+  background: var(--color-white);
+  z-index: 3;
+}
+
+.thankyou-footer-bar {
+  position: absolute;
+  left: 8.71%;
+  top: 70.11%;
+  width: 77.54%;
+  height: 18.5%;
+  background: var(--color-white);
+  z-index: 3;
+}
+
+.thankyou-location {
+  font-size: var(--text-detail);
+  font-weight: 700;
+  color: var(--color-accent-green);
+}
+
+.thankyou-location-detail {
+  font-size: var(--text-detail);
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+
+
+/* ==========================================================================
+   15. Utility Classes
+   ========================================================================== */
+
+/* --- Text sizes --- */
+.text-hero          { font-size: var(--text-hero); }
+.text-title-xl      { font-size: var(--text-title-xl); }
+.text-title-lg      { font-size: var(--text-title-lg); }
+.text-title         { font-size: var(--text-title); }
+.text-headline      { font-size: var(--text-headline); }
+.text-subtitle-lg   { font-size: var(--text-subtitle-lg); }
+.text-subtitle      { font-size: var(--text-subtitle); }
+.text-subtitle-sm   { font-size: var(--text-subtitle-sm); }
+.text-heading       { font-size: var(--text-heading); }
+.text-subheading    { font-size: var(--text-subheading); }
+.text-body-lg       { font-size: var(--text-body-lg); }
+.text-body          { font-size: var(--text-body); }
+.text-card-header   { font-size: var(--text-card-header); }
+.text-body-sm       { font-size: var(--text-body-sm); }
+.text-caption       { font-size: var(--text-caption); }
+.text-detail        { font-size: var(--text-detail); }
+.text-card-body     { font-size: var(--text-card-body); }
+.text-pillar-body   { font-size: var(--text-pillar-body); }
+.text-footer        { font-size: var(--text-footer); }
+
+/* --- Text weights --- */
+.font-bold          { font-weight: 700; }
+.font-normal        { font-weight: 400; }
+.font-italic        { font-style: italic; }
+
+/* --- Text alignment --- */
+.text-left          { text-align: left; }
+.text-right         { text-align: right; }
+.text-center        { text-align: center; }
+
+/* --- Line heights --- */
+.leading-tight      { line-height: 1.2; }
+.leading-normal     { line-height: 1.4; }
+
+/* --- Brand colours --- */
+.color-primary      { color: var(--color-primary); }
+.color-secondary    { color: var(--color-secondary); }
+.color-pink         { color: var(--color-accent-pink); }
+.color-orange       { color: var(--color-accent-orange); }
+.color-purple       { color: var(--color-accent-purple); }
+.color-green        { color: var(--color-accent-green); }
+.color-white        { color: var(--color-white); }
+.color-grey         { color: var(--color-text-secondary); }
+.color-navy         { color: var(--color-text-dark-navy); }
+.color-red          { color: var(--color-status-red); }
+.color-red-text     { color: var(--color-status-red-text); }
+.color-green-status { color: var(--color-status-green); }
+.color-blue         { color: var(--color-blue-link); }
+.color-tech         { color: var(--color-purple-tech); }
+.color-deep-red     { color: var(--color-red-deep); }
+
+/* --- Background colours --- */
+.bg-primary         { background-color: var(--color-primary); }
+.bg-secondary       { background-color: var(--color-secondary); }
+.bg-pink            { background-color: var(--color-accent-pink); }
+.bg-orange          { background-color: var(--color-accent-orange); }
+.bg-purple          { background-color: var(--color-accent-purple); }
+.bg-green           { background-color: var(--color-accent-green); }
+.bg-white           { background-color: var(--color-white); }
+.bg-light           { background-color: var(--color-bg-light); }
+.bg-soft            { background-color: var(--color-bg-soft); }
+.bg-grey            { background-color: var(--color-text-secondary); }
+.bg-tech            { background-color: var(--color-purple-tech); }
+.bg-deep-red        { background-color: var(--color-red-deep); }
+
+/* --- Pastel backgrounds --- */
+.bg-fill-teal       { background-color: var(--color-fill-teal-light); }
+.bg-fill-blue       { background-color: var(--color-fill-blue-light); }
+.bg-fill-green      { background-color: var(--color-fill-green-light); }
+.bg-fill-purple     { background-color: var(--color-fill-purple-light); }
+.bg-fill-pink       { background-color: var(--color-fill-pink-light); }
+.bg-fill-orange     { background-color: var(--color-fill-orange-light); }
+.bg-fill-red        { background-color: var(--color-fill-red-light); }
+.bg-fill-indigo     { background-color: var(--color-fill-indigo-light); }

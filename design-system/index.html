@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remarkable Slides — PoC</title>
+  <link rel="stylesheet" href="design-system.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 2rem;
+      background: #e5e5e5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+    #deck {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    #deck .slide {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="deck"></div>
+
+  <!-- Core engine (must load first) -->
+  <script src="engine.js"></script>
+
+  <!-- Layout renderers (self-register, order doesn't matter) -->
+  <script src="layouts/cover.js"></script>
+  <script src="layouts/dark-overlay-accent.js"></script>
+  <script src="layouts/card-grid.js"></script>
+  <script src="layouts/two-column.js"></script>
+  <script src="layouts/thank-you.js"></script>
+
+  <!-- Slide content data (must load after layouts) -->
+  <script src="slides-data.js"></script>
+
+</body>
+</html>
